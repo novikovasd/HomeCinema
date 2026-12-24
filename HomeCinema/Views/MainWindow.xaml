@@ -1,0 +1,82 @@
+﻿<Window x:Class="HomeCinema.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:HomeCinema.ViewModels"
+        Title="Домашний кинотеатр" Height="600" Width="980"
+        WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <vm:CatalogViewModel/>
+    </Window.DataContext>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель поиска и фильтра -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox Width="220" Height="26" VerticalContentAlignment="Center"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Text="Жанр:" VerticalAlignment="Center" Margin="16,0,6,0"/>
+            <ComboBox Width="180" Height="26"
+                      ItemsSource="{Binding Genres}"
+                      DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedGenreFilter}"/>
+        </StackPanel>
+
+        <!-- Вкладки -->
+        <TabControl Grid.Row="1">
+            <TabItem Header="Все фильмы">
+                <DataGrid ItemsSource="{Binding Movies}"
+                          SelectedItem="{Binding SelectedMovie}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          Margin="0,6,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="2*"/>
+                        <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="*"/>
+                        <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="70"/>
+                        <DataGridTextColumn Header="Режиссёр" Binding="{Binding Director}" Width="1.5*"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding StatusText}" Width="140"/>
+                        <DataGridTextColumn Header="Рейтинг" Binding="{Binding AverageRating}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Посмотреть позже">
+                <DataGrid ItemsSource="{Binding WatchLaterMovies}"
+                          SelectedItem="{Binding SelectedMovie}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          Margin="0,6,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="2*"/>
+                        <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="*"/>
+                        <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="70"/>
+                        <DataGridTextColumn Header="Режиссёр" Binding="{Binding Director}" Width="1.5*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+            <Button Content="Добавить" Width="110" Height="30" Margin="0,0,8,0"
+                    Command="{Binding AddMovieCommand}"/>
+            <Button Content="Изменить" Width="110" Height="30" Margin="0,0,8,0"
+                    Command="{Binding EditMovieCommand}"/>
+            <Button Content="Удалить" Width="110" Height="30" Margin="0,0,8,0"
+                    Command="{Binding DeleteMovieCommand}"/>
+            <Button Content="Отметить просмотр" Width="150" Height="30" Margin="0,0,8,0"
+                    Command="{Binding MarkWatchedCommand}"/>
+            <Button Content="Импорт CSV" Width="120" Height="30"
+                    Command="{Binding ImportCsvCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>
